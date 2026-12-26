@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+/* One neutral dark surface and one accent. Colour is only used for links, buttons and state. */
+@theme {
+  --color-bg: #0f1114;
+  --color-surface: #171a1f;
+  --color-line: #2b3038;
+  --color-ink: #eceef2;
+  --color-soft: #a5abb7;
+  --color-accent: #86a8ff;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+  /* Every section: heading on the left, content on the right, on the same two columns. */
+  .section {
+    display: grid;
+    gap: 1.75rem;
+    border-top: 1px solid var(--color-line);
+    padding-block: 3.5rem;
+    scroll-margin-top: 4rem;
+  }
+  @media (min-width: 900px) {
+    .section {
+      grid-template-columns: 13rem 1fr;
+      gap: 3rem;
+      padding-block: 5rem;
+    }
+  }
+  .section > h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  .btn:hover {
+    background: var(--color-surface);
+    border-color: var(--color-soft);
+  }
+  .btn-main {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: var(--color-bg);
+  }
+  .btn-main:hover {
+    background: #fff;
+    border-color: #fff;
+  }
+  .link {
+    text-decoration: underline;
+    text-decoration-color: var(--color-line);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 0.2s, color 0.2s;
+  }
+  .link:hover {
+    color: var(--color-accent);
+    text-decoration-color: currentColor;
+  }
+  .shot {
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    transition: border-color 0.3s;
+  }
+  .shot img {
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  a.shot:hover {
+    border-color: var(--color-soft);
+  }
+  a.shot:hover img {
+    transform: scale(1.02);
+  }
+}
+
+/* Motion. data-motion follows the device setting unless the visitor picks with the motion button. */
+html[data-motion="on"] {
+  scroll-behavior: smooth;
+
+  .enter > * {
+    animation: enter 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .enter > :nth-child(2) { animation-delay: 70ms; }
+  .enter > :nth-child(3) { animation-delay: 140ms; }
+  .enter > :nth-child(4) { animation-delay: 210ms; }
+  .enter > :nth-child(5) { animation-delay: 280ms; }
+
+  .step {
+    animation: step 0.25s ease-out;
+  }
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes step {
+  from { opacity: 0; }
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 400ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html:not([data-motion="on"]) *,
+html:not([data-motion="on"]) ::before,
+html:not([data-motion="on"]) ::after {
+  transition-duration: 0.01ms !important;
+}
+html:not([data-motion="on"])::view-transition-group(*),
+html:not([data-motion="on"])::view-transition-old(*),
+html:not([data-motion="on"])::view-transition-new(*) {
+  animation: none !important;
+}
